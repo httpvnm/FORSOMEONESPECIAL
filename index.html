@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Almost your day 🎀🌷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#ff6b9d;--rose-soft:#ffb3ce;--lavender:#c084fc;--gold:#fbbf24;--cream:#fff1f5;--deep:#0c0612;--mid:#1a0d2e}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:var(--deep);font-family:'DM Sans',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+
+.stage{position:fixed;inset:0;display:flex;overflow-y:auto;padding:clamp(1.5rem,5vw,4rem);text-align:center}
+.inner{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+
+.aurora{position:fixed;inset:-50%;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%,rgba(192,132,252,.18) 0%,transparent 60%),
+    radial-gradient(ellipse 70% 50% at 80% 40%,rgba(255,107,157,.14) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 80% at 50% 90%,rgba(251,191,36,.08) 0%,transparent 50%);
+  animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}33%{transform:translate(2%,1%) rotate(1deg)}66%{transform:translate(-1%,2%) rotate(-1deg)}100%{transform:translate(1%,-1%) rotate(.5deg)}}
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+.eyebrow{font-weight:200;font-size:clamp(.65rem,1.8vw,.8rem);letter-spacing:.35em;text-transform:uppercase;color:var(--rose-soft);margin-bottom:clamp(1rem,3vw,1.6rem);text-indent:.35em}
+.title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2.3rem,7vw,4.8rem);line-height:1.12;color:#fff;letter-spacing:-.01em;margin-bottom:clamp(1.6rem,4vw,2.6rem)}
+.title em{font-style:italic;background:linear-gradient(135deg,var(--rose),var(--lavender));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.5rem,2vw,1.1rem);width:min(580px,100%);margin-bottom:clamp(1.8rem,5vw,2.6rem)}
+.unit{position:relative;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,107,157,.22);border-radius:22px;padding:clamp(1rem,3.5vw,1.6rem) .2rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.unit::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,107,157,.16),transparent 65%)}
+.unit.s{animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(255,107,157,0);border-color:rgba(255,107,157,.22)}50%{box-shadow:0 0 30px rgba(255,107,157,.22);border-color:rgba(255,107,157,.5)}}
+.num{display:block;position:relative;font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2.1rem,9.5vw,3.9rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.num.tick{animation:tick .55s cubic-bezier(.2,0,0,1)}
+@keyframes tick{from{opacity:0;transform:translateY(-35%) scale(.92);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.lbl{display:block;position:relative;margin-top:.7rem;font-weight:200;font-size:clamp(.55rem,1.8vw,.72rem);letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;color:var(--rose-soft)}
+
+.body{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.05rem,2.6vw,1.3rem);color:rgba(255,230,240,.7);max-width:430px;line-height:1.75;margin-bottom:clamp(1.8rem,5vw,2.6rem)}
+
+.btn{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,107,157,.35);color:var(--rose-soft);font-weight:300;font-size:clamp(.78rem,2vw,.88rem);letter-spacing:.18em;text-transform:uppercase;padding:clamp(.75rem,2vw,.95rem) clamp(1.5rem,4vw,2.3rem);border-radius:100px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .35s,border-color .35s,color .35s,transform .25s,box-shadow .35s}
+.btn:hover,.btn:focus-visible{background:rgba(255,107,157,.15);border-color:rgba(255,107,157,.7);color:#fff;transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,107,157,.2);outline:none}
+.btn:active{transform:scale(.98)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--rose);box-shadow:0 0 8px var(--rose);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+
+.done .timer{display:none}
+@media (prefers-reduced-motion:reduce){.aurora,.unit.s,.dot{animation:none}.num.tick{animation:none}}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<canvas id="bg"></canvas>
+
+<main class="stage" id="stage">
+  <div class="inner">
+    <div class="eyebrow">19 February 2027 ✨</div>
+    <h1 class="title" id="title">Counting down to<br><em>your special day</em></h1>
+
+    <div class="timer" role="timer" aria-live="off">
+      <div class="unit"><span class="num" id="d">00</span><span class="lbl">Days</span></div>
+      <div class="unit"><span class="num" id="h">00</span><span class="lbl">Hours</span></div>
+      <div class="unit"><span class="num" id="m">00</span><span class="lbl">Minutes</span></div>
+      <div class="unit s"><span class="num" id="s">00</span><span class="lbl">Seconds</span></div>
+    </div>
+
+    <p class="body" id="msg">Every second is a petal, and something lovely is growing for you. Until then, your garden is waiting.</p>
+
+    <a class="btn" href="garden.html"><span class="dot"></span><span id="btn">Wait in the garden</span></a>
+  </div>
+</main>
+
+<script>
+// ── CONFIG ── 19 Feb 2027, 00:00 in the viewer's local time (months are 0-based)
+const DEFAULT_TARGET = new Date(2027, 1, 19, 0, 0, 0);
+// Test the ending: index.html?to=2026-12-19T23:59:50
+const qs = new URLSearchParams(location.search).get('to');
+const parsed = qs ? new Date(qs) : null;
+const target = parsed && !isNaN(parsed) ? parsed : DEFAULT_TARGET;
+
+// ── COUNTDOWN ──
+const els = { d: d, h: h, m: m, s: s }, prev = {};
+let done = false;
+const pad = n => String(n).padStart(2, '0');
+
+function render() {
+  const diff = Math.max(0, target - Date.now());
+  const v = { d: Math.floor(diff / 864e5), h: Math.floor(diff / 36e5) % 24, m: Math.floor(diff / 6e4) % 60, s: Math.floor(diff / 1e3) % 60 };
+  for (const k in v) {
+    const t = pad(v[k]);
+    if (prev[k] === t) continue;
+    prev[k] = t;
+    const e = els[k];
+    e.textContent = t;
+    e.classList.remove('tick'); void e.offsetWidth; e.classList.add('tick');
+  }
+  if (diff === 0 && !done) finish();
+}
+
+function finish() {
+  done = true;
+  stage.classList.add('done');
+  title.innerHTML = 'Happy Birthday,<br><em>Dear Angel</em> 🎀';
+  msg.textContent = 'The wait is over. Your garden is in full bloom, just for you.';
+  btn.textContent = 'Enter the garden';
+  for (let i = 0; i < 140; i++) ps.push(petal(W / 2, H * .45, true));
+}
+
+// ── PETALS + STARS ──
+const cv = document.getElementById('bg'), cx = cv.getContext('2d');
+const cols = ['#ff6b9d', '#ffb3ce', '#c084fc', '#fbbf24', '#fff1f5'];
+const R = (a, b) => a + Math.random() * (b - a);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, ps = [], stars = [];
+
+function size() {
+  const r = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * r; cv.height = H * r;
+  cx.setTransform(r, 0, 0, r, 0, 0);
+}
+addEventListener('resize', size); size();
+
+function petal(x, y, burst) {
+  const a = R(0, 6.283), sp = burst ? R(2, 9) : 0;
+  return { x, y, burst, life: 1, vx: Math.cos(a) * sp, vy: burst ? Math.sin(a) * sp - 3 : R(.3, 1),
+           s: burst ? R(5, 11) : R(4, 10), rot: R(0, 6.283), vr: R(-.03, .03), sw: R(0, 6.283),
+           c: cols[(Math.random() * cols.length) | 0], a: R(.35, .8) };
+}
+if (!calm) for (let i = 0; i < Math.min(38, W / 16 | 0); i++) ps.push(petal(R(0, W), R(0, H), false));
+for (let i = 0; i < 40; i++) stars.push({ x: R(0, 1), y: R(0, 1), ph: R(0, 6.283), sp: R(.015, .04), r: R(.3, 1.2) });
+
+addEventListener('pointerdown', e => { for (let i = 0; i < 7; i++) ps.push(petal(e.clientX, e.clientY, true)); });
+
+function loop() {
+  requestAnimationFrame(loop);
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = '#fff';
+  for (const t of stars) {
+    t.ph += calm ? 0 : t.sp;
+    cx.globalAlpha = .15 + .55 * Math.abs(Math.sin(t.ph));
+    cx.beginPath(); cx.arc(t.x * W, t.y * H, t.r, 0, 6.283); cx.fill();
+  }
+  for (let i = ps.length - 1; i >= 0; i--) {
+    const p = ps[i];
+    p.sw += .02; p.x += p.vx + Math.sin(p.sw) * .4; p.y += p.vy; p.rot += p.vr;
+    if (p.burst) {
+      p.vy += .12; p.vx *= .985; p.life -= .012;
+      if (p.life <= 0) { ps.splice(i, 1); continue; }
+    } else if (p.y > H + 20) { p.y = -20; p.x = R(0, W); }
+    const s = p.s;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot);
+    cx.globalAlpha = p.a * (p.burst ? p.life : 1); cx.fillStyle = p.c;
+    cx.beginPath(); cx.moveTo(0, -s);
+    cx.bezierCurveTo(s * .7, -s * .4, s * .5, s * .6, 0, s);
+    cx.bezierCurveTo(-s * .5, s * .6, -s * .7, -s * .4, 0, -s);
+    cx.fill(); cx.restore();
+  }
+  cx.globalAlpha = 1;
+}
+
+render(); setInterval(render, 250); loop();
+</script>
+</body>
+</html>
